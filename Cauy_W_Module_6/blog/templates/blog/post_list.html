@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    {% for post in posts %}
+        <article class="post">
+            <time class="date">Published: {{ post.published_date|date:"F j, Y" }}</time>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.text|linebreaksbr }}</p>
+        </article>
+    {% empty %}
+        <section class="empty-state">
+            <h2>No published posts yet</h2>
+            <p>Create a post at <a href="/admin/">Django admin</a>, set its published date, and refresh this page.</p>
+        </section>
+    {% endfor %}
+{% endblock %}
